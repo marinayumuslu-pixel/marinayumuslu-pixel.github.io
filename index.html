@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Марина Юмушлу, Mazala Global</title>
+<meta name="description" content="Юмушлу Марина Руслановна, коммерческий директор Mazala Global. Написать в Telegram: @marinayumuslu">
+<meta name="theme-color" content="#090024">
+<style>
+/* Цвета Mazala Global: меняйте их здесь, и обновится вся страница */
+:root {
+  color-scheme: dark;
+  --night: #090024;
+  --violet: #110244;
+  --plum: #472d80;
+  --blue: #1f91ca;
+  --white: #ffffff;
+  --soft: #c9c4e3;
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100%;
+  background: var(--night);
+  color: var(--white);
+  font: 17px/1.5 "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template: "brand mark" auto "person mark" 1fr "social social" auto / minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap: 4vw;
+  padding: clamp(24px, 4vw, 52px) max(6vw, 20px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 42%, var(--plum) 0%, var(--violet) 38%, transparent 70%),
+    linear-gradient(0deg, var(--night), var(--violet));
+}
+
+.brand { grid-area: brand; justify-self: start; font-size: 18px; font-weight: 600; }
+
+/* Логотип */
+.mark { grid-area: mark; align-self: center; perspective: 1100px; }
+.mark svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+/* Имя */
+.person { grid-area: person; align-self: center; padding-block: 40px; }
+h1 { font-weight: 700; font-size: clamp(72px, 8.6vw, 136px); line-height: .98; letter-spacing: -.035em; }
+h1 span { display: block; }
+h1 .patronymic { margin-top: .32em; font-size: .4em; font-weight: 400; letter-spacing: -.01em; color: var(--soft); }
+.role { margin-top: 22px; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; }
+
+/* Кнопка */
+.write {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 34px;
+  padding: 10px 32px 10px 10px;
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--night);
+  font-size: 20px;
+  font-weight: 650;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.write::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--blue);
+  animation: pulse 2.8s ease-out infinite;
+}
+.plane {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  overflow: hidden;
+}
+.plane svg { width: 28px; height: 28px; animation: sway 2.8s ease-in-out infinite; }
+.write:active { transform: scale(.96); }
+.write.fly .plane svg { animation: fly .7s cubic-bezier(.5, 0, .2, 1); }
+.nick { display: block; font-size: 15px; font-weight: 400; line-height: 1.25; color: #4b4470; }
+.write b { display: block; font-weight: inherit; line-height: 1.2; }
+
+/* Соцсети */
+.social { grid-area: social; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 30px; }
+.social h2 { font-size: 17px; font-weight: 400; color: var(--soft); }
+.social ul { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 0; list-style: none; }
+.social a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; transition: color .2s; }
+.social svg { flex: none; width: 24px; height: 24px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+
+@media (hover: hover) {
+  .write:hover { transform: translateY(-3px); }
+  .social a:hover { color: #6cc4ef; }
+  .social a:hover svg { transform: translateY(-3px) scale(1.12); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: .65; }
+  70%, 100% { transform: scale(1.14, 1.4); opacity: 0; }
+}
+@keyframes sway {
+  0%, 60%, 100% { transform: none; }
+  75% { transform: translate(3px, -3px) rotate(6deg); }
+  88% { transform: translate(-1px, 1px) rotate(-3deg); }
+}
+@keyframes fly {
+  0% { transform: none; }
+  45% { transform: translate(46px, -46px); }
+  46% { transform: translate(-46px, 46px); }
+  100% { transform: none; }
+}
+
+/* Телефон и узкие окна */
+@media (max-width: 800px) {
+  .card {
+    grid-template: "brand" auto "mark" auto "person" 1fr "social" auto / minmax(0, 1fr);
+    background:
+      radial-gradient(circle at 60% 24%, var(--plum) 0%, var(--violet) 40%, transparent 72%),
+      linear-gradient(0deg, var(--night), var(--violet));
+  }
+  .mark { margin-top: 28px; }
+  .mark svg { width: min(100%, 400px); margin-inline: auto; }
+  .person { align-self: end; padding-block: 34px 30px; }
+  h1 { font-size: clamp(54px, 17vw, 112px); }
+  .role { margin-top: 16px; }
+  .write { margin-top: 26px; }
+  .social ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
+
+/* Невысокий экран ноутбука */
+@media (min-width: 801px) and (max-height: 700px) {
+  h1 { font-size: clamp(60px, 7vw, 92px); }
+  .person { padding-block: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+
+  <a class="brand" href="https://mazala.eu/" target="_blank" rel="noopener">Mazala Global</a>
+
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 345.12 234">
+      <defs>
+        <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="95" cy="40" r="270">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".28" stop-color="#d5e6f5"/>
+          <stop offset=".62" stop-color="#1f91ca"/>
+          <stop offset="1" stop-color="#472d80"/>
+        </radialGradient>
+        <path id="m" d="M277.35,223.04c.19-.68,3.7-1.37,4.55-1.69,23.72-8.91,29.26-27.84,30.24-51.58,1.27-30.89-.98-62.64,0-93.62-1.77-31.11-24.45-52.33-55.29-53.87-20.24-1.01-42.17,7.14-55.03,22.92-5.7,6.99-6.24,11.24-7.74,19.85-7.15,40.83-4.08,82.54-4.75,123.91.39,12.43,3.68,25.01,11.47,34.84.22,1.06.12,2.15-1.04,2.47l-53.73.02c-.71.02-1.44-.22-1.68-.96-.6-1.84.66-2.11,1.53-3.3,6.46-8.86,9.3-21.02,9.64-31.88.79-37.65.8-75.64,0-113.28-1.39-35.69-36.71-57.54-70.15-54.36-27.52,2.62-47.72,20.63-51.9,48.15-1.17,32.89-.18,65.92-.52,98.86,1.53,21.67,5.27,41.19,26.98,50.52,1.57,1.06,6.28,1.69,7.45,2.62.93.74,1,4.48-.55,4.77-7.54-.32-15.07-1.04-22.37-2.96C16.71,217.19,1.06,194.61.34,166.16c.78-29.44-1.05-59.43-.01-88.81.69-19.44,5.68-36.82,18.25-51.82C26.36,16.23,39.29,7.21,51.08,3.82c37.2-10.71,81.53,1.01,100.4,36.55.59,1.12,1.53,4.5,2.76,4.66.71.09,1.08-.58,1.02-1.23-1.52-5.8-2.12-12.01-4.97-17.35-3.93-7.37-11.22-13.79-18.83-17.16-2.55-1.13-9.34-2.78-10.29-5.54-.58-1.69.76-3.17,2.39-3.48l97.33-.07c6.03,1.61,3.1,4.79-.8,6.66-1.33.64-2.65.86-3.88,1.39-13.7,5.86-21.15,13.89-24.83,28.43-.34,1.34-1.78,6.84-1.51,7.75.33,1.1,1.54.4,2.08-.22,6-13.69,16.85-24.99,29.61-32.53C241.64-.19,266.56-2.64,289.05,2.77c34.71,8.36,54.35,37.66,55.7,72.66,1.18,30.53-.91,61.81,0,92.42-.9,8.95-2.35,18.6-6.44,26.67-9.27,18.3-24.67,27.87-44.61,31.44-4.02.72-11.37,1.81-15.29,1.29-.32-.04-1.07-.31-1.07-.61,0-.82-.17-3.02,0-3.6Z"/>
+      </defs>
+      <use href="#m" id="shade" x="5" y="6" fill="#05001a"/>
+      <use href="#m" fill="url(#light)"/>
+    </svg>
+  </div>
+
+  <section class="person">
+    <h1><span>Юмушлу</span> <span>Марина</span> <span class="patronymic">Руслановна</span></h1>
+    <p class="role">Коммерческий директор Mazala Global</p>
+    <a class="write" id="write" href="https://t.me/marinayumuslu" target="_blank" rel="noopener">
+      <span class="plane" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.3 2.9 10.6c-1 .4-1 1.4 0 1.7l4.7 1.5 1.8 5.6c.3.8 1 .9 1.6.4l2.6-2.4 4.7 3.5c.8.5 1.5.2 1.7-.8l3-15.2c.2-1.2-.5-1.9-1.4-1.6ZM9.2 13.3l8.9-5.6c.4-.3.7 0 .4.3l-7.3 6.8-.3 3-1.7-4.5Z"/></svg>
+      </span>
+      <span><b>Написать мне</b><span class="nick">@marinayumuslu</span></span>
+    </a>
+  </section>
+
+  <nav class="social" aria-labelledby="social-title">
+    <h2 id="social-title">Mazala Global в соцсетях</h2>
+    <ul>
+      <li><a href="https://www.instagram.com/mazalaglobal/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+      <li><a href="https://t.me/MazalaGlobal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.3 2.9 10.6c-1 .4-1 1.4 0 1.7l4.7 1.5 1.8 5.6c.3.8 1 .9 1.6.4l2.6-2.4 4.7 3.5c.8.5 1.5.2 1.7-.8l3-15.2c.2-1.2-.5-1.9-1.4-1.6ZM9.2 13.3l8.9-5.6c.4-.3.7 0 .4.3l-7.3 6.8-.3 3-1.7-4.5Z"/></svg>Telegram</a></li>
+      <li><a href="https://www.facebook.com/mazalaglobal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8.5h3l.5-3.6H14V7.6c0-1 .3-1.8 1.8-1.8h1.9V2.6c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H7v3.6h3.2V22H14Z"/></svg>Facebook</a></li>
+      <li><a href="https://www.youtube.com/@MazalaGlobal/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.5 4.8h13A4.5 4.5 0 0 1 23 9.3v5.4a4.5 4.5 0 0 1-4.5 4.5h-13A4.5 4.5 0 0 1 1 14.7V9.3a4.5 4.5 0 0 1 4.5-4.5Zm4.3 3.7v7l6-3.5-6-3.5Z"/></svg>YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@mazalaglobal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.2 2h-3.5v13.4a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.2l-.8-.1a6.3 6.3 0 1 0 6.2 6.3V8.6a8 8 0 0 0 4.6 1.5V6.6A4.6 4.6 0 0 1 16.2 2Z"/></svg>TikTok</a></li>
+      <li><a href="https://x.com/MazalaGlobal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h6.3l4.4 5.9L17.8 3h2.9l-6.7 7.7L22 21h-6.2l-4.9-6.4L5.4 21H2.5l7.1-8.2L2 3Zm3.7 1.7 11 14.6h1.7L7.5 4.7H5.7Z"/></svg>X</a></li>
+    </ul>
+  </nav>
+</main>
+
+<script>
+{
+  const card = document.getElementById('card');
+  const svg = document.querySelector('.mark svg');
+  const light = document.getElementById('light');
+  const shade = document.getElementById('shade');
+  const write = document.getElementById('write');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Самолётик пролетает сквозь кружок при наведении и нажатии
+  if (!calm) {
+    const fly = () => write.classList.add('fly');
+    write.addEventListener('pointerenter', fly);
+    write.addEventListener('click', fly);
+    write.addEventListener('animationend', e => {
+      if (e.animationName === 'fly') write.classList.remove('fly');
+    });
+  }
+
+  // Свет на логотипе следует за мышкой или пальцем, а без них плавно гуляет сам
+  if (!calm) {
+    let x = .28, y = .2, toX = x, toY = y, touched = -1e9;
+    const aim = e => {
+      const r = card.getBoundingClientRect();
+      toX = (e.clientX - r.left) / r.width;
+      toY = (e.clientY - r.top) / r.height;
+      touched = performance.now();
+    };
+    card.addEventListener('pointermove', aim, { passive: true });
+    card.addEventListener('pointerdown', aim, { passive: true });
+
+    const frame = now => {
+      if (now - touched > 2500) {
+        toX = .5 + Math.cos(now / 2600) * .38;
+        toY = .3 + Math.sin(now / 1900) * .24;
+      }
+      x += (toX - x) * .06;
+      y += (toY - y) * .06;
+      light.setAttribute('cx', (x * 345).toFixed(1));
+      light.setAttribute('cy', (y * 228).toFixed(1));
+      shade.setAttribute('x', ((.5 - x) * 16).toFixed(1));
+      shade.setAttribute('y', (4 + (1 - y) * 5).toFixed(1));
+      svg.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg');
+      svg.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+}
+</script>
+</body>
+</html>
